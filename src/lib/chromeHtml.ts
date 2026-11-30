@@ -161,6 +161,8 @@ export function renderFooter(locale: "es" | "en"): string {
         access: "Acceso",
         signin: "Acceso a la plataforma",
         how: "Cómo trabajamos",
+        privacy: "Política de privacidad",
+        privacyHref: "/es/privacidad",
       }
     : {
         contact: "Contact",
@@ -178,6 +180,8 @@ export function renderFooter(locale: "es" | "en"): string {
         access: "Access",
         signin: "Platform access",
         how: "How we work",
+        privacy: "Privacy Policy",
+        privacyHref: "/en/privacy",
       };
   const services = loadServices()[locale]
     .map(
@@ -221,6 +225,7 @@ export function renderFooter(locale: "es" | "en"): string {
             <li><a href="services">${escapeHtml(labels.services)}</a></li>
             <li><a href="software">${escapeHtml(labels.platform)}</a></li>
             <li><a href="models">${escapeHtml(labels.ai)}</a></li>
+            <li><a href="${escapeHtml(labels.privacyHref)}">${escapeHtml(labels.privacy)}</a></li>
           </ul>
         </div>
       </div>
