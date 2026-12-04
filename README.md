@@ -20,13 +20,9 @@ npm install
 npm run dev
 ```
 
-Export marketing HTML from the PHP tree (build-time only):
+Marketing HTML is checked in under `public/en/` and `public/es/`. Node.js serves these pages and PHP is only involved in the historical export process.
 
-```bash
-npm run export:php
-```
-
-Env: copy `.env.local` / `.env.production` (`DATABASE_*`, `SITE_URL`).
+Copy `.env.example` to `.env.local` and configure the database and site URL for your environment. The Partners contact form also requires `PARTNER_SMTP_URL` and `PARTNER_SMTP_FROM` on the server.
 
 ## Production (OVH)
 

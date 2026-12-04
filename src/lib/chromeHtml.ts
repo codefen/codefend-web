@@ -123,7 +123,10 @@ export function renderNav(
           ${mega(labels.ai, "models", current === "ai", aiItems, undefined, undefined, "nav-mega--compact")}
           <a role="listitem" href="industries"${current === "industries" ? ' aria-current="page"' : ""}>${escapeHtml(labels.industries)}</a>
           <a role="listitem" href="articles"${current === "resources" ? ' aria-current="page"' : ""}>${escapeHtml(labels.resources)}</a>
-          <a role="listitem" href="about"${current === "about" ? ' aria-current="page"' : ""}>${escapeHtml(labels.about)}</a>
+          ${mega(es ? "Empresa" : "Company", "about", current === "about" || current === "partners", [
+            { label: es ? "Nosotros" : "About Us", href: "about" },
+            { label: es ? "Socios" : "Partners", href: "partners" },
+          ], undefined, undefined, "nav-mega--compact")}
           <a role="listitem" href="/user-panel/user/access">${escapeHtml(labels.acceso)}</a>
         </div>
       </div>
@@ -161,8 +164,6 @@ export function renderFooter(locale: "es" | "en"): string {
         access: "Acceso",
         signin: "Acceso a la plataforma",
         how: "Cómo trabajamos",
-        privacy: "Política de privacidad",
-        privacyHref: "/es/privacidad",
       }
     : {
         contact: "Contact",
@@ -180,8 +181,6 @@ export function renderFooter(locale: "es" | "en"): string {
         access: "Access",
         signin: "Platform access",
         how: "How we work",
-        privacy: "Privacy Policy",
-        privacyHref: "/en/privacy",
       };
   const services = loadServices()[locale]
     .map(
@@ -225,15 +224,22 @@ export function renderFooter(locale: "es" | "en"): string {
             <li><a href="services">${escapeHtml(labels.services)}</a></li>
             <li><a href="software">${escapeHtml(labels.platform)}</a></li>
             <li><a href="models">${escapeHtml(labels.ai)}</a></li>
-            <li><a href="${escapeHtml(labels.privacyHref)}">${escapeHtml(labels.privacy)}</a></li>
+            <li><a href="${es ? "/es/privacidad" : "/en/privacy"}">${es ? "Política de privacidad" : "Privacy Policy"}</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer-bottom">
-        <a class="brand footer-brand" href="index#inicio" aria-label="Codefend">
-          <img class="brand-wordmark brand-wordmark--on-dark" src="/assets/brand/wordmark-on-dark.svg" width="168" height="27" alt="Codefend" decoding="async">
-          <img class="brand-wordmark brand-wordmark--on-light" src="/assets/brand/wordmark-on-light.svg" width="168" height="27" alt="" decoding="async">
-        </a>
+        <div class="site-footer-identity">
+          <a class="brand footer-brand" href="index#inicio" aria-label="Codefend">
+            <img class="brand-wordmark brand-wordmark--on-dark" src="/assets/brand/wordmark-on-dark.svg" width="168" height="27" alt="Codefend" decoding="async">
+            <img class="brand-wordmark brand-wordmark--on-light" src="/assets/brand/wordmark-on-light.svg" width="168" height="27" alt="" decoding="async">
+          </a>
+          <ul class="site-footer-badges">
+            <li><img src="/assets/brand/iso-27001.avif" width="48" height="48" alt="ISO 27001" decoding="async"></li>
+            <li><img src="/assets/brand/soc-2.avif" width="48" height="48" alt="AICPA SOC 2" decoding="async"></li>
+            <li><img src="/assets/brand/hipaa.avif" width="48" height="48" alt="HIPAA" decoding="async"></li>
+          </ul>
+        </div>
         <span>© 2026 Codefend.</span>
       </div>
     </div>

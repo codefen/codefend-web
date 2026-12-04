@@ -1,0 +1,4 @@
+    .site-footer-identity{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+    .site-footer-badges{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none}
+    .site-footer-badges img{display:block;width:48px;height:48px;object-fit:contain}
+    :root[data-resolved-theme="light"] .site-footer-badges img{filter:invert(1)}

@@ -69,6 +69,7 @@ export function renderArticlePage(opts: {
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   ${seo}
   <link rel="stylesheet" href="/assets/site-chrome.css" />
+  <link rel="stylesheet" href="/assets/footer-badges.css" />
   <style>${PAGE_CSS}</style>
 </head>
 <body>

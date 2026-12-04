@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const STATIC_PAGES =
-  "index|services|industries|software|about|models|cameras|articles|privacy|privacidad";
+  "index|services|industries|software|about|models|cameras|articles|partners|privacy|privacidad";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
       { source: "/politica-de-privacidad", destination: "/es/privacidad", permanent: true },
       { source: "/es/privacy", destination: "/es/privacidad", permanent: true },
       { source: "/en/privacidad", destination: "/en/privacy", permanent: true },
+      {
+        source: "/:oldLocale(en|es)/services/:locale(en|es)/services/:slug",
+        destination: "/:locale/services/:slug",
+        permanent: true,
+      },
       {
         source: "/:locale(en|es)/article",
         has: [{ type: "query", key: "slug" }],
