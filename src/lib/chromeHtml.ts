@@ -62,7 +62,7 @@ export function renderNav(
   const labels = es
     ? {
         services: "Servicios",
-        platform: "Pentest platform",
+        platform: "software",
         ai: "AI",
         industries: "Industrias",
         resources: "Resources",
@@ -76,7 +76,7 @@ export function renderNav(
       }
     : {
         services: "Services",
-        platform: "Pentest platform",
+        platform: "software",
         ai: "AI",
         industries: "Industries",
         resources: "Resources",
@@ -154,7 +154,7 @@ export function renderFooter(locale: "es" | "en"): string {
         services: "Servicios",
         all_services: "Ver todos los servicios",
         explore: "Explorar",
-        platform: "Pentest platform",
+        platform: "software",
         industries: "Industrias",
         resources: "Resources",
         about: "Nosotros",
@@ -171,7 +171,7 @@ export function renderFooter(locale: "es" | "en"): string {
         services: "Services",
         all_services: "View all services",
         explore: "Explore",
-        platform: "Pentest platform",
+        platform: "software",
         industries: "Industries",
         resources: "Resources",
         about: "About",
