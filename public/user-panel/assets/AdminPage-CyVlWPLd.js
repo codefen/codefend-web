@@ -1,0 +1,1 @@
+import{p as o,j as t,r,cz as c,cA as i}from"./index-DOeMLNQc.js";const d=()=>{const{logout:s,getUserdata:e,isAuth:a}=o();return(!e()||!a)&&s(),t.jsx(r.Suspense,{fallback:t.jsx(i,{}),children:t.jsx(c,{})})};export{d as default};
